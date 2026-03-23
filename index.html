@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Princess ❤️</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Lora:ital,wght@1,500&family=Poppins:wght@300;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+        :root { 
+            --rose-pink: #ffe5ec; 
+            --deep-rose: #ff4d6d; 
+            --gold: #ffd700;
+            --text-gray: #444;
+        }
+
+        body, html { 
+            margin: 0; padding: 0; 
+            scroll-behavior: smooth; 
+            background-color: var(--rose-pink); 
+            font-family: 'Poppins', sans-serif; 
+            overflow-x: hidden; 
+        }
+
+        /* SURPRISE OVERLAY - Music start karne ke liye zaroori hai */
+        #overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--rose-pink);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 10000; text-align: center;
+        }
+
+        .enter-btn {
+            padding: 15px 40px; font-size: 1.5rem;
+            background: var(--deep-rose); color: white;
+            border: none; border-radius: 50px;
+            cursor: pointer; font-family: 'Dancing Script', cursive;
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.3);
+            transition: 0.3s; margin-top: 20px;
+        }
+        .enter-btn:hover { transform: scale(1.1); }
+
+        /* Sparkle Stars */
+        .star { position: fixed; background: white; border-radius: 50%; z-index: 0; animation: twinkle 2s infinite; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.3; transform: scale(1); } 50% { opacity: 1; transform: scale(1.3); } }
+
+        .bg-flower { 
+            position: fixed; font-size: 28px; opacity: 0.25; 
+            z-index: 0; animation: float 7s infinite ease-in-out; 
+        }
+        @keyframes float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-30px) rotate(25deg); } }
+
+        /* GRAND ENTRANCE */
+        .entrance-section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle, #fff 0%, var(--rose-pink) 100%);
+            padding: 20px;
+        }
+
+        .princess-wish {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: var(--deep-rose);
+            text-shadow: 0 0 20px rgba(255, 77, 109, 0.3);
+            margin: 0;
+            animation: fadeInDown 2s ease-out;
+        }
+
+        .sub-princess {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #d63384;
+            margin-top: 10px;
+            animation: fadeIn 3s ease-in;
+        }
+
+        /* Sections Styling */
+        .section { 
+            position: relative; min-height: 100vh; 
+            display: flex; flex-direction: column; 
+            justify-content: center; align-items: center; 
+            text-align: center; padding: 60px 20px;
+            background: linear-gradient(to bottom, transparent, rgba(255, 77, 109, 0.05));
+        }
+
+        .main-wish {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.2rem; color: var(--deep-rose);
+            margin-bottom: 20px;
+        }
+
+        .main-subtext {
+            font-family: 'Lora', serif;
+            font-size: 1.2rem; color: var(--text-gray);
+            max-width: 600px; line-height: 1.7; font-style: italic;
+        }
+
+        /* Photo Frame */
+        .photo-container { 
+            position: relative; padding: 12px; 
+            background: white; border-radius: 15px; 
+            box-shadow: 0 15px 45px rgba(0,0,0,0.15); z-index: 1;
+            overflow: hidden;
+        }
+
+        /* Shine Effect */
+        .photo-container::after {
+            content: ""; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.6), transparent);
+            transform: rotate(45deg); animation: shine 4s infinite;
+        }
+        @keyframes shine { 0% { transform: translateX(-150%) rotate(45deg); } 100% { transform: translateX(150%) rotate(45deg); } }
+
+        .memory-img { width: 260px; height: 360px; object-fit: cover; border-radius: 10px; background: #eee; }
+
+        .flower-decor { position: absolute; font-size: 45px; z-index: 2; }
+        .top-l { top: -25px; left: -25px; } .bot-r { bottom: -25px; right: -25px; }
+
+        .word { font-family: 'Dancing Script', cursive; font-size: 2.8rem; color: var(--deep-rose); margin-top: 25px; }
+
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .falling-heart { position: fixed; color: var(--deep-rose); top: -10%; z-index: 0; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh); } }
+
+        .scroll-down { position: absolute; bottom: 30px; font-size: 0.8rem; color: var(--deep-rose); animation: bounce 2s infinite; letter-spacing: 2px; }
+        @keyframes bounce { 0%, 100% {transform: translateY(0);} 50% {transform: translateY(-10px);} }
+    </style>
+</head>
+<body>
+
+    <div id="overlay">
+        <h1 class="princess-wish">Ready for a surprise?</h1>
+        <button class="enter-btn" onclick="startEverything()">Open with Love ❤️</button>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="sparkles"></div>
+    <div class="bg-flower" style="top:15%; left:8%;">🌸</div>
+    <div class="bg-flower" style="top:45%; right:12%;">🌹</div>
+    <div class="bg-flower" style="bottom:15%; left:10%;">🌺</div>
+
+    <div class="entrance-section">
+        <h1 class="princess-wish">Wish you many more happy returns of the day</h1>
+        <h2 class="sub-princess">My Dear Princess ❤️</h2>
+        <div class="scroll-down">SCROLL DOWN ↓</div>
+    </div>
+
+    <div class="section">
+        <h1 class="main-wish">Happy Birthday!</h1>
+        <p class="main-subtext">
+            "Happy Birthday to the one who makes my world beautiful just by being in it. 
+            These 3 years have been the best journey of my life, and I can't wait to grow old with you. 
+            May your day be as radiant and lovely as your smile. I love you more than words can say."
+        </p>
+    </div>
+
+    <div class="section">
+        <div class="photo-container">
+            <span class="flower-decor top-l">🌹</span>
+            <img src="photo1.jpeg" class="memory-img"> 
+            <span class="flower-decor bot-r">🌹</span>
+        </div>
+        <div class="word">I was just speechless on our first video call, at that time and i sincerely looked at you ❤️</div>
+        <p class="main-subtext">"That melodious &soft ‘shh’ on our first video call wasn’t just to make me silence… 
+it was the sweetest thing i ever seen in my life, 
+Happy Birthday my lady boss, i hope you control me like this from every mistakes for lifelong."</p>
+    </div>
+
+    <div class="section">
+        <div class="photo-container">
+            <span class="flower-decor top-l">🌸</span>
+            <img src="photo2.jpeg" class="memory-img"> 
+            <span class="flower-decor bot-r">🌸</span>
+        </div>
+        <div class="word">The First Time I Missed My World Never Before ✨</div>
+        <p class="main-subtext">"I captured this because I couldn't get over how cute you looked 
+with your hands on your cheeks, missing me just as much as I missed you. 
+Happy Birthday to pulse of my heart."</p>
+    </div>
+
+    <div class="section">
+        <div class="photo-container">
+            <span class="flower-decor top-l">🌺</span>
+            <img src="photo3.jpeg" class="memory-img"> 
+            <span class="flower-decor bot-r">🌺</span>
+        </div>
+        <div class="word">When The First Time You Met My Sisters 💖</div>
+        <p class="main-subtext">""You met my sisters for the first time and didn't just become a guest-she became their favorite person. 
+Seeing her play and bond with them made me realize she was always meant to be family. 
+Happy Birthday, my love"."</p>
+    </div>
+
+    <div class="section">
+        <div class="photo-container">
+            <span class="flower-decor top-l">🌹</span>
+            <img src="photo4.jpeg" class="memory-img"> 
+            <span class="flower-decor bot-r">🌹</span>
+        </div>
+        <div class="word">"The moment you tried to hide" 🌟</div>
+        <p class="main-subtext">"You Were blushing, not realizing that this makes me love you a million times more. 
+Happy Birthday to the girl who stole my heart and still gets shy when I tell you how much i love you."</p>
+    </div>
+
+    <div class="section">
+        <div class="photo-container">
+            <span class="flower-decor top-l">🌸</span>
+            <img src="photo5.jpeg" class="memory-img"> 
+            <span class="flower-decor bot-r">🌸</span>
+        </div>
+        <div class="word"> Celebrated Our First Valentine's Week.</div>
+        <p class="main-subtext">""The chocolate said 'You melt my heart,' 
+but it was actually your smile doing all the work. 
+Happy Birthday to the girl who is sweeter than any Silk.""</p>
+    </div>
+
+    <div class="section">
+        <div class="photo-container">
+            <span class="flower-decor top-l">🌸</span>
+            <img src="photo6.jpeg" class="memory-img"> 
+            <span class="flower-decor bot-r">🌸</span>
+        </div>
+        <div class="word">Forever & Always ♾️</div>
+        <p class="main-subtext">"No matter where life takes us, I promise to stand by your side, always and forever. Through every twist and turn, my love will never fade."</p>
+    </div>
+
+
+    <script>
+        // Music Start Function
+        function startEverything() {
+            document.getElementById('overlay').style.display = 'none';
+            const music = document.getElementById('bgMusic');
+            music.play();
+            setInterval(createHeart, 500);
+        }
+
+        const container = document.getElementById('sparkles');
+        for (let i = 0; i < 40; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = star.style.height = Math.random() * 4 + 2 + 'px';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.animationDelay = Math.random() * 2 + 's';
+            container.appendChild(star);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('falling-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+    </script>
+</body>
+</html>
